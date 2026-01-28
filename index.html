@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Els meus projectes Nadine El</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f1e8 0%, #faf8f3 50%, #f0e8f5 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #ff9ec7 0%, #a8d8ff 50%, #c9a0e8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 30px rgba(255, 158, 199, 0.2);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .card-wrapper {
+            height: 300px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-style: preserve-3d;
+        }
+
+        .card-wrapper:hover .card,
+        .card-wrapper:focus-within .card {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 0 20px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #ffc0d9 0%, #ffb3cc 100%);
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .card:nth-child(2) .card-front {
+            background: linear-gradient(135deg, #a8d8ff 0%, #90ccf4 100%);
+        }
+
+        .card:nth-child(3) .card-front {
+            background: linear-gradient(135deg, #d4a5e0 0%, #c9a0e8 100%);
+        }
+
+        .card:nth-child(4) .card-front {
+            background: linear-gradient(135deg, #88d9c8 0%, #7dd4b8 100%);
+        }
+
+        .card:nth-child(5) .card-front {
+            background: linear-gradient(135deg, #f5d7c8 0%, #f0cdb5 100%);
+        }
+
+        .card:nth-child(6) .card-front {
+            background: linear-gradient(135deg, #c8d9e8 0%, #b8cfe8 100%);
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #fff8f0 0%, #fff5f2 100%);
+            color: #333;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .card-back a {
+            background: linear-gradient(135deg, #ff9ec7 0%, #a8d8ff 50%, #c9a0e8 100%);
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .card-back a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+
+        .card-back a:active {
+            transform: translateY(0);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+
+            .grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 30px;
+            }
+
+            .card-wrapper {
+                height: 250px;
+            }
+
+            .card-face {
+                font-size: 1.2rem;
+                border-radius: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+                margin-bottom: 30px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .card-wrapper {
+                height: 200px;
+            }
+
+            .card-face {
+                font-size: 1rem;
+                border-radius: 12px;
+            }
+
+            .card-back a {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Animación de entrada suave */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .card-wrapper {
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .card-wrapper:nth-child(1) { animation-delay: 0.1s; }
+        .card-wrapper:nth-child(2) { animation-delay: 0.2s; }
+        .card-wrapper:nth-child(3) { animation-delay: 0.3s; }
+        .card-wrapper:nth-child(4) { animation-delay: 0.4s; }
+        .card-wrapper:nth-child(5) { animation-delay: 0.5s; }
+        .card-wrapper:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mis proyectos web de Nadine El</h1>
+        
+        <div class="grid">
+            <!-- Card 1: Anime Expressions -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="card-face card-front">
+                        <span>🎨 Anime Expressions</span>
+                    </div>
+                    <div class="card-face card-back">
+                        <p class="card-title">Anime Expressions</p>
+                        <a href="https://nadine-el.github.io/anime_expressions_starter/" target="_blank">Entrar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Top Emojis -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="card-face card-front">
+                        <span>😊 Top Emojis</span>
+                    </div>
+                    <div class="card-face card-back">
+                        <p class="card-title">Top Emojis</p>
+                        <a href="https://nadine-el.github.io/top_5_emoji_list/" target="_blank">Entrar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Flipcard -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="card-face card-front">
+                        <span>🎴 Flipcard</span>
+                    </div>
+                    <div class="card-face card-back">
+                        <p class="card-title">Flipcard</p>
+                        <a href="https://nadine-el.github.io/flip_treat_webcards/" target="_blank">Entrar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Art -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="card-face card-front">
+                        <span>🖼️ Art</span>
+                    </div>
+                    <div class="card-face card-back">
+                        <p class="card-title">Art</p>
+                        <a href="https://nadine-el.github.io/travel_mood_board/" target="_blank">Entrar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Outfit Inspiration 2026 -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="card-face card-front">
+                        <span>👗 Outfit Inspiration 2026</span>
+                    </div>
+                    <div class="card-face card-back">
+                        <p class="card-title">Outfit Inspiration 2026</p>
+                        <a href="https://nadine-el.github.io/doodle_mood_board/" target="_blank">Entrar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Music -->
+            <div class="card-wrapper">
+                <div class="card">
+                    <div class="card-face card-front">
+                        <span>🎵 Music</span>
+                    </div>
+                    <div class="card-face card-back">
+                        <p class="card-title">Music</p>
+                        <a href="https://nadine-el.github.io/raspberry_pi_pico/" target="_blank">Entrar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
